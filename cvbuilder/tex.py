@@ -6,7 +6,7 @@ from subprocess import CalledProcessError, TimeoutExpired, run
 
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError
 
-from cvbuilder.constants import PROJECT
+from cvbuilder.constants import PROJECT, TARGET_PREFIX
 from cvbuilder.logs import debug, error
 from cvbuilder.models.config import Config
 from cvbuilder.models.profiles.profiles import Profile
@@ -60,6 +60,10 @@ class CompilerCheckFailure(Exception):
 
 
 class CompilationFailure(Exception):
+    pass
+
+
+class CleanupFailure(Exception):
     pass
 
 
@@ -188,12 +192,19 @@ def build(c: Config, p: Profile):
 
 
 def cleanup(all: bool = False):
-    if all:
-        rmtree(BUILD_PATH)  # NOTE: Technically unsafe, need to check later
-    else:
-        files = [p for p in BUILD_PATH.rglob("*") if p.suffix in CLEANABLE_EXTENSIONS]
-        for f in files:
-            try:
-                f.unlink()
-            except FileNotFoundError:
-                error(f"File {f.name} could not be cleaned up: Not found.")
+    if not BUILD_PATH.exists():
+        return
+
+    try:
+        if all:
+            if BUILD_PATH.is_symlink():
+                raise CleanupFailure(
+                    f"Refusing to remove '{BUILD_PATH}': it is a symlink"
+                )
+            rmtree(BUILD_PATH)
+        else:
+            for f in BUILD_PATH.glob(f"{TARGET_PREFIX}*"):
+                if f.suffix in CLEANABLE_EXTENSIONS and not f.is_dir():
+                    f.unlink(missing_ok=True)
+    except OSError as e:
+        raise CleanupFailure(f"Could not clean up '{BUILD_PATH}': {e}") from e

@@ -1,5 +1,6 @@
 import re
 
+from cvbuilder.constants import TARGET_PREFIX
 from cvbuilder.models import Base, Field
 from cvbuilder.models.profiles.education import Education
 from cvbuilder.models.profiles.experience import Experience
@@ -17,7 +18,7 @@ class Profile(Base):
     )
     slug: str | None = Field(
         None,
-        description="Output file name stem (without the cv- prefix); "
+        description=f"Output file name stem (without the {TARGET_PREFIX} prefix); "
         "must be unique across all built profiles",
     )
     skills: list[Skills] | None = Field(None, description="Scoped skill lists")
@@ -31,4 +32,4 @@ class Profile(Base):
     def target_path(self) -> str:
         stem = self.slug or self.name
         stem = re.sub(r"[^\w.-]+", "-", stem.lower()).strip("-.")
-        return f"cv-{stem or 'profile'}.tex"
+        return f"{TARGET_PREFIX}{stem or 'profile'}.tex"

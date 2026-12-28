@@ -6,6 +6,7 @@ from cvbuilder.docs import render
 from cvbuilder.logs import error, fatal, info
 from cvbuilder.models.config import Config
 from cvbuilder.tex import (
+    CleanupFailure,
     CompilationFailure,
     CompilerCheckFailure,
     build,
@@ -58,7 +59,10 @@ def main():
 
         case "clean":
             info("Cleaning up all profiles...")
-            cleanup(all=args.all)
+            try:
+                cleanup(all=args.all)
+            except CleanupFailure as e:
+                fatal(str(e))
 
         case "docs":
             print(render(args.format, Config))
