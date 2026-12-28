@@ -137,14 +137,14 @@
 {%- if contact %}
     \vspace{0.5em}
 
-    {% set sep = joiner(" \\quad ") %}
+    {% set sep = joiner(" \\quad " | tex_raw) %}
     {\small
     {%- if contact.location %} {{ sep() }}\location{ {{- contact.location -}} }{% endif %}
-    {%- if contact.phone %} {{ sep() }}\phone{ {{- contact.phone_uri() -}} }{ {{- contact.phone -}} }{% endif %}
-    {%- if contact.email %} {{ sep() }}\email{ {{- contact.email -}} }{% endif %}
-    {%- if contact.website %} {{ sep() }}\website{ {{- contact.website_url() -}} }{ {{- contact.website_label() -}} }{% endif %}
-    {%- if contact.github %} {{ sep() }}\github{ {{- contact.github_handle() -}} }{% endif %}
-    {%- if contact.linkedin %} {{ sep() }}\linkedin{ {{- contact.linkedin_handle() -}} }{% endif %}
+    {%- if contact.phone %} {{ sep() }}\phone{ {{- contact.phone_uri() | tex_url -}} }{ {{- contact.phone -}} }{% endif %}
+    {%- if contact.email %} {{ sep() }}\email{ {{- contact.email | tex_url -}} }{% endif %}
+    {%- if contact.website %} {{ sep() }}\website{ {{- contact.website_url() | tex_url -}} }{ {{- contact.website_label() | tex_url -}} }{% endif %}
+    {%- if contact.github %} {{ sep() }}\github{ {{- contact.github_handle() | tex_url -}} }{% endif %}
+    {%- if contact.linkedin %} {{ sep() }}\linkedin{ {{- contact.linkedin_handle() | tex_url -}} }{% endif %}
     }
 {%- endif %}
 \end{center}

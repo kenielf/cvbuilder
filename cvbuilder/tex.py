@@ -48,11 +48,51 @@ TEX_ERROR_HINTS = {
 TOML_ESCAPE_NOTE = 'double each backslash inside a "..." TOML string'
 DEFAULT_TEMPLATE = "compact.tex.j2"
 
+TEX_ESCAPES = {
+    **{char: f"\\{char}" for char in "#$%&_{}"},
+    "\\": r"\textbackslash{}",
+    "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}",
+}
+# Links are typeset verbatim, characters they do not support are percent-encoded
+TEX_URL_ESCAPES = {
+    **{char: f"\\{char}" for char in "#%&_"},
+    **{char: rf"\%{ord(char):02X}" for char in "$^{}\\"},
+}
+
+
+class RawTex(str):
+    """Text that is already valid TeX, rendered without escaping."""
+
+
+def _escape(text: str, escapes: dict[str, str]) -> str:
+    # Characters that were already escaped by hand are kept as they are
+    return re.sub(
+        r"\\[#$%&_{}]|[#$%&_{}~^\\]", lambda m: escapes.get(m[0], m[0]), text
+    )
+
+
+def tex_escape(value: object) -> str:
+    """Escape a rendered value, so that it is typeset literally."""
+    if isinstance(value, RawTex):
+        return value
+    # Commands such as \item and \\ would take a leading '[' or '*' as an argument
+    return re.sub(r"^\s*([\[*])", r"{\1}", _escape(str(value), TEX_ESCAPES))
+
+
+def tex_url(value: str) -> RawTex:
+    """Escape a value used as (part of) a link."""
+    return RawTex(_escape(value, TEX_URL_ESCAPES))
+
+
 ENV = Environment(
     loader=PackageLoader(PROJECT, "templates"),
     undefined=StrictUndefined,
     autoescape=False,
+    finalize=tex_escape,
 )
+ENV.filters["tex_raw"] = RawTex
+ENV.filters["tex_url"] = tex_url
 
 
 class CompilerCheckFailure(Exception):
@@ -70,11 +110,6 @@ class CleanupFailure(Exception):
 def tex_check():
     if not which(COMPILER_PROG):
         raise CompilerCheckFailure(f"Could not find '{COMPILER_PROG}' executable")
-
-
-# FIXME: This is deadcode, not sure if escaping is better done on render or in input
-def tex_escape(s: str):
-    return s.replace(r"#", r"\#")
 
 
 def _tex_context(lines: list[str]) -> list[str]:
