@@ -5,7 +5,13 @@ from cvbuilder.config import ConfigError, parse_config
 from cvbuilder.docs import render
 from cvbuilder.logs import error, fatal, info
 from cvbuilder.models.config import Config
-from cvbuilder.tex import CompilerCheckFailure, build, cleanup, tex_check
+from cvbuilder.tex import (
+    CompilationFailure,
+    CompilerCheckFailure,
+    build,
+    cleanup,
+    tex_check,
+)
 
 
 def main():
@@ -37,7 +43,11 @@ def main():
                             continue
                         targets[target] = owner
                         info(f"Compiling Profile: {profile.name}")
-                        build(config, profile)
+                        try:
+                            build(config, profile)
+                        except CompilationFailure as e:
+                            error(str(e))
+                            failures.append(owner)
                 except ConfigError as e:
                     error(f"{type(e).__name__}: {e}")
                     failures.append(p.name)
