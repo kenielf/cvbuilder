@@ -12,7 +12,10 @@ from cvbuilder.models.config import Config
 from cvbuilder.models.profiles.profiles import Profile
 
 TEMPLATE_DIR = Path(__file__).parent / "templates"
-BUILD_PATH = Path(__file__).parent.parent / ".build"
+DATA_HOME = Path(environ.get("XDG_DATA_HOME", ""))
+if not DATA_HOME.is_absolute():  # Unset, or invalid according to the XDG spec
+    DATA_HOME = Path.home() / ".local" / "share"
+BUILD_PATH = DATA_HOME / PROJECT
 COMPILER_PROG = "lualatex"
 COMPILER_ARGS = (
     "-interaction=nonstopmode",
@@ -199,14 +202,14 @@ def compile(p: Path, name: str, is_rerun: bool = False):
         ) from e
 
 
-def build(c: Config, p: Profile):
-    if not BUILD_PATH.exists():
-        try:
-            BUILD_PATH.mkdir()
-        except PermissionError:
-            raise CompilationFailure(
-                f"Could not create build directory at '{BUILD_PATH}': permission error"
-            )
+def build(c: Config, p: Profile) -> Path:
+    """Build a profile and return the path of the resulting PDF."""
+    try:
+        BUILD_PATH.mkdir(parents=True, exist_ok=True)
+    except OSError as e:
+        raise CompilationFailure(
+            f"Could not create build directory at '{BUILD_PATH}': {e.strerror}"
+        ) from e
 
     try:
         # TODO: Override this in the user data/configuration
@@ -214,6 +217,7 @@ def build(c: Config, p: Profile):
         with open(path, "w", encoding="utf-8") as file:
             file.write(ENV.get_template(DEFAULT_TEMPLATE).render(config=c, profile=p))
         compile(path, p.name)
+        return path.with_suffix(".pdf")
     except CompilationFailure:
         raise
     except TemplateError as e:

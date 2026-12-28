@@ -45,7 +45,8 @@ def main():
                         targets[target] = owner
                         info(f"Compiling Profile: {profile.name}")
                         try:
-                            build(config, profile)
+                            pdf = build(config, profile)
+                            info(f"Saved to {pdf}")
                         except CompilationFailure as e:
                             error(str(e))
                             failures.append(owner)
