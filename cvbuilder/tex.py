@@ -7,7 +7,7 @@ from subprocess import CalledProcessError, TimeoutExpired, run
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError
 
 from cvbuilder.constants import PROJECT, TARGET_PREFIX
-from cvbuilder.logs import debug, error
+from cvbuilder.logs import debug, error, warn
 from cvbuilder.models.config import Config
 from cvbuilder.models.profiles.profiles import Profile
 
@@ -21,31 +21,10 @@ COMPILER_ARGS = (
 CLEANABLE_EXTENSIONS = {".aux", ".log", ".out", ".toc", ".lof", ".lot"}
 TEX_ABORT_MESSAGES = ("==> Fatal error occurred", "Emergency stop")
 TEX_ERROR_HINTS = {
-    r"a literal '#' must be written as '\#'": (
-        "macro parameter character #",
-        "Illegal parameter number",
-    ),
-    r"a literal '&' must be written as '\&'": ("alignment tab",),
-    r"literal '$', '_' and '^' must be written as '\$', '\_' and '\^{}'": (
-        "Missing $ inserted",
-        "math mode",
-        "Display math should end",
-    ),
-    r"check for an unbalanced '{' or '}', or a '%' not written as '\%'": (
-        "File ended while scanning",
-        "Paragraph ended before",
-        "Too many }",
-        "Extra }",
-        r"Lonely \item",
-        "Missing { inserted",
-        "Missing } inserted",
-    ),
-    r"check the command name; a literal '\' must be written as '\textbackslash{}'": (
-        "Undefined control sequence",
-    ),
-    "remove the control character from the text": ("invalid character",),
+    "invalid character": "remove the control character from the text",
 }
-TOML_ESCAPE_NOTE = 'double each backslash inside a "..." TOML string'
+OVERFULL_TOLERANCE = 1.0  # In points, anything below is not noticeable
+
 DEFAULT_TEMPLATE = "compact.tex.j2"
 
 TEX_ESCAPES = {
@@ -67,9 +46,7 @@ class RawTex(str):
 
 def _escape(text: str, escapes: dict[str, str]) -> str:
     # Characters that were already escaped by hand are kept as they are
-    return re.sub(
-        r"\\[#$%&_{}]|[#$%&_{}~^\\]", lambda m: escapes.get(m[0], m[0]), text
-    )
+    return re.sub(r"\\[#$%&_{}]|[#$%&_{}~^\\]", lambda m: escapes.get(m[0], m[0]), text)
 
 
 def tex_escape(value: object) -> str:
@@ -129,14 +106,6 @@ def _tex_context(lines: list[str]) -> list[str]:
     return context
 
 
-def _tex_hint(message: str) -> str | None:
-    """Suggest how to fix the identity file for a known TeX error message."""
-    for hint, fragments in TEX_ERROR_HINTS.items():
-        if any(fragment in message for fragment in fragments):
-            return f"{hint} ({TOML_ESCAPE_NOTE})" if "\\" in hint else hint
-    return None
-
-
 def parse_tex_errors(output: str) -> list[str]:
     """Describe each error in the compiler output, with its context and a hint."""
     lines = output.splitlines()
@@ -165,12 +134,39 @@ def parse_tex_errors(output: str) -> list[str]:
         details = _tex_context(body)
         if start >= 2 and lines[start - 2].startswith("Runaway "):
             details.insert(0, f"near: {lines[start - 1].strip()}")
-        if hint := _tex_hint(message):
-            details.append(f"hint: {hint}")
+        details.extend(
+            f"hint: {hint}"
+            for fragment, hint in TEX_ERROR_HINTS.items()
+            if fragment in message
+        )
 
         errors.append("\n\t  ".join([message, *details]))
 
     return errors or aborts[:1]
+
+
+def parse_tex_warnings(output: str) -> list[str]:
+    """Describe the problems that are visible in a successfully built document."""
+    warnings = []
+    lines = output.splitlines()
+    for line, excerpt in zip(lines, [*lines[1:], ""]):
+        if match := re.match(
+            r"Overfull \\[hv]box \(([\d.]+)pt too (wide|high)\)", line
+        ):
+            if float(match[1]) < OVERFULL_TOLERANCE:
+                continue
+            message = f"Content is {float(match[1]):.1f}pt too {match[2]}"
+            # Excerpts are interleaved with font names and '[]' for nested boxes
+            if text := re.sub(r"\\TU/\S+ |\[\]", "", excerpt).strip():
+                message += f" near: {text[:60]}"
+            elif location := re.search(r"at lines? (\d+)", line):
+                message += f" at tex line {location[1]}"
+            warnings.append(message)
+        elif match := re.match(
+            r"Missing character: There is no (.+ \(U\+\w+\)) in font", line
+        ):
+            warnings.append(f"Character {match[1]} is not in the font, it was left out")
+    return list(dict.fromkeys(warnings))
 
 
 def compile(p: Path, name: str, is_rerun: bool = False):
@@ -190,8 +186,10 @@ def compile(p: Path, name: str, is_rerun: bool = False):
             if not is_rerun:
                 debug("Compilation successful, but required rerun")
                 compile(p, name, is_rerun=True)
-            else:
-                error("Requested rerun on rerun, bad.")
+                return
+            error("Requested rerun on rerun, bad.")
+        for warning in parse_tex_warnings(r.stdout):
+            warn(warning)
     except CalledProcessError as e:
         reasons = parse_tex_errors(e.stdout) or ["No error message found"]
         raise CompilationFailure(

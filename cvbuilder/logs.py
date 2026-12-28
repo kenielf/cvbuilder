@@ -1,6 +1,6 @@
 from sys import exit, stderr
 
-from cvbuilder.style import BLUE, CYAN, RED, style
+from cvbuilder.style import BLUE, CYAN, RED, YELLOW, style
 
 
 def debug(msg: str):
@@ -9,6 +9,10 @@ def debug(msg: str):
 
 def info(msg: str):
     print(f"{style('[INFO]', BLUE)} {msg}", file=stderr)
+
+
+def warn(msg: str):
+    print(f"{style('[WARN]', YELLOW)} {msg}", file=stderr)
 
 
 def error(msg: str):
