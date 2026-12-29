@@ -1,0 +1,117 @@
+# Translations keyed by the English text; what is not here is shown in English
+
+[cli]
+"Curriculum Builder" = "Cv-generator"
+"Show the schema documentation" = "Toont de documentatie van het schema"
+"Render documentation as Markdown" = "Genereert de documentatie als Markdown"
+"Render documentation as Plaintext" = "Genereert de documentatie als platte tekst"
+"Language of the documentation (default: the system language)" = "Taal van de documentatie (standaard: de systeemtaal)"
+"Build identities from one or more paths" = "Genereert cv's uit een of meer bestanden"
+"One or more identity paths" = "Een of meer identiteitsbestanden"
+"Only build this language; can be repeated (default: all in the identity)" = "Genereert alleen deze taal; kan worden herhaald (standaard: alle talen van de identiteit)"
+"Remove generated artifacts" = "Verwijdert de gegenereerde bestanden"
+"Remove all artifacts, including caches and intermediates" = "Verwijdert alle bestanden, inclusief caches en tussenbestanden"
+
+# From argparse
+"usage: " = "gebruik: "
+"options" = "opties"
+"positional arguments" = "positionele argumenten"
+"show this help message and exit" = "toont dit helpbericht en sluit af"
+"%(prog)s: error: %(message)s\n" = "%(prog)s: fout: %(message)s\n"
+"argument %(argument_name)s: %(message)s" = "argument %(argument_name)s: %(message)s"
+"the following arguments are required: %s" = "de volgende argumenten zijn verplicht: %s"
+"unrecognized arguments: %s" = "onbekende argumenten: %s"
+"not allowed with argument %s" = "niet toegestaan met argument %s"
+"expected one argument" = "één argument verwacht"
+"expected at least one argument" = "minstens één argument verwacht"
+"ignored explicit argument %r" = "expliciet argument genegeerd: %r"
+"invalid choice: %(value)r (choose from %(choices)s)" = "ongeldige keuze: %(value)r (kies uit %(choices)s)"
+"invalid choice: %(value)r, maybe you meant %(closest)r? (choose from %(choices)s)" = "ongeldige keuze: %(value)r, bedoelde u %(closest)r? (kies uit %(choices)s)"
+"ambiguous option: %(option)s could match %(matches)s" = "dubbelzinnige optie: %(option)s kan %(matches)s zijn"
+
+[docs]
+"Fields" = "Velden"
+"Optional" = "Optioneel"
+"see" = "zie"
+"Default" = "Standaard"
+"Note" = "Opmerking"
+"Warning" = "Waarschuwing"
+
+# Config
+"Root of the configuration file; contains every other model" = "Hoofdniveau van het configuratiebestand; bevat alle andere modellen"
+"Personal details of the CV owner" = "Persoonlijke gegevens van de eigenaar van het cv"
+"Settings that customize how the CV is rendered" = "Instellingen die bepalen hoe het cv wordt gegenereerd"
+"CV profiles; each one is rendered to its own file" = "Profielen van het cv; elk profiel krijgt een eigen bestand"
+
+# Identity
+"Personal details that identify the CV owner" = "Persoonlijke gegevens die de eigenaar van het cv identificeren"
+"Given name(s) of the person" = "Voorna(a)m(en) van de persoon"
+"Family name(s) of the person; all but the last are abbreviated when shortened" = "Achterna(a)m(en) van de persoon; in de korte vorm worden alle behalve de laatste afgekort"
+"Abbreviate all but the last family name in the CV heading (e.g. John R. Doe); set to false to print the full name" = "Kort in de kop van het cv alle achternamen behalve de laatste af (bijv. John R. Doe); gebruik false om de volledige naam te tonen"
+"Write the family name before the given name, as in Japanese; can be set per language (e.g. family_name_first.ja = true). Katakana names are joined with a middle dot unless this is set" = "Schrijft de achternaam vóór de voornaam, zoals in het Japans; kan per taal worden ingesteld (bijv. family_name_first.ja = true). Namen in katakana worden met een middenpunt verbonden, tenzij deze optie actief is"
+"Contact details shown below the CV title" = "Contactgegevens die onder de titel van het cv worden getoond"
+
+# Contact
+"Ways to reach the CV owner; every field is optional" = "Manieren om de eigenaar van het cv te bereiken; alle velden zijn optioneel"
+"Email address" = "E-mailadres"
+"Phone number, written as it should appear (e.g. +55 12 91234-5678)" = "Telefoonnummer, geschreven zoals het moet verschijnen (bijv. +55 12 91234-5678)"
+"Where the person lives (e.g. São José dos Campos, SP)" = "Waar de persoon woont (bijv. São José dos Campos, SP)"
+"Personal website or portfolio URL" = "URL van de persoonlijke website of het portfolio"
+"GitHub username or profile URL" = "GitHub-gebruikersnaam of profiel-URL"
+"LinkedIn handle or profile URL" = "LinkedIn-naam of profiel-URL"
+
+# Meta
+'Languages to build every profile in; any value can then be a table with a translation per language (e.g. role.en = "Developer")' = "Talen waarin elk profiel wordt gegenereerd; elke waarde kan dan een tabel zijn met een vertaling per taal (bijv. role.en = \"Developer\")"
+"Optional overrides applied to template values" = "Optionele vervangingen voor waarden van het sjabloon"
+
+# Overrides
+"Values that replace the template defaults" = "Waarden die de standaardwaarden van het sjabloon vervangen"
+"Supported title keys: document (PDF title), skills, languages, experience, projects, education" = "Ondersteunde titelsleutels: document (PDF-titel), skills, languages, experience, projects, education"
+"Maps a section key to the title rendered in its place" = "Koppelt de sleutel van een sectie aan de titel die in plaats daarvan wordt getoond"
+
+# Profile
+"One version of the CV; an identity can have several, each with its own sections" = "Eén versie van het cv; een identiteit kan er meerdere hebben, elk met eigen secties"
+"Profile name; used to build the output file name unless slug is set" = "Naam van het profiel; wordt gebruikt voor de bestandsnaam, tenzij slug is ingesteld"
+"Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "Basis van de bestandsnaam (zonder het voorvoegsel cv- en zonder het taalachtervoegsel wanneer meta.languages is ingesteld); moet uniek zijn binnen alle gegenereerde profielen"
+"Scoped skill lists" = "Vaardigheden gegroepeerd per categorie"
+"Language proficiencies" = "Taalvaardigheden"
+"Professional experience entries" = "Werkervaringen"
+"Project entries" = "Projecten"
+"Education entries" = "Opleidingen"
+
+# Skills
+"A list of skills grouped under a scope" = "Een lijst met vaardigheden gegroepeerd in een categorie"
+"Category the skills belong to" = "Categorie waartoe de vaardigheden behoren"
+"Skills listed under this scope" = "Vaardigheden in deze categorie"
+
+# Language
+"A language proficiency; the test details are optional" = "Een taalvaardigheid; de gegevens van de toets zijn optioneel"
+"Name of the language" = "Naam van de taal"
+"Proficiency level (e.g. Fluent, Basic)" = "Taalniveau (bijv. Vloeiend, Basis)"
+"Name of the proficiency test taken (e.g. TOEFL)" = "Naam van de afgelegde taaltoets (bijv. TOEFL)"
+"Label shown before the test code (e.g. Registration)" = "Label dat vóór de toetscode wordt getoond (bijv. Registratie)"
+"Code that proves the test result" = "Code die het toetsresultaat aantoont"
+
+# Experience
+"A professional experience entry; the location, end date and actions are optional" = "Een werkervaring; de locatie, de einddatum en de activiteiten zijn optioneel"
+"Company or contractor the work was done for" = "Bedrijf of opdrachtgever waarvoor het werk is gedaan"
+"Position held" = "Beklede functie"
+"Where the work took place" = "Waar het werk plaatsvond"
+"When the position started; YYYY-MM is spelled out when meta.languages is set" = "Begin van de functie; JJJJ-MM wordt voluit geschreven wanneer meta.languages is ingesteld"
+"When the position ended, like start; omit if it is ongoing" = "Einde van de functie, in dezelfde notatie als start; weglaten als deze nog loopt"
+"Responsibilities and achievements, one per item" = "Verantwoordelijkheden en prestaties, één per item"
+
+# Project
+"A project entry, currently aimed at software; the language is optional" = "Een project, momenteel gericht op software; de taal is optioneel"
+"Name of the project" = "Naam van het project"
+"Main programming language used" = "Voornaamste gebruikte programmeertaal"
+"Project highlights, one per item" = "Hoogtepunten van het project, één per item"
+
+# Education
+"A school or university course, from primary to higher education" = "Een school- of universitaire opleiding, van basis- tot hoger onderwijs"
+"Name of the school or university" = "Naam van de school of universiteit"
+"Where the institution is located" = "Waar de instelling is gevestigd"
+"Degree or education level (e.g. Bachelor's)" = "Diploma of opleidingsniveau (bijv. Bachelor)"
+"Name of the course or program" = "Naam van de opleiding of het programma"
+"When the course started; YYYY-MM is spelled out when meta.languages is set" = "Begin van de opleiding; JJJJ-MM wordt voluit geschreven wanneer meta.languages is ingesteld"
+"When the course ended or is expected to end, like start" = "Werkelijk of verwacht einde van de opleiding, in dezelfde notatie als start"

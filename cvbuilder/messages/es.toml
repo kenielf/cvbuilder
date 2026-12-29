@@ -1,0 +1,117 @@
+# Translations keyed by the English text; what is not here is shown in English
+
+[cli]
+"Curriculum Builder" = "Generador de Currículums"
+"Show the schema documentation" = "Muestra la documentación del esquema"
+"Render documentation as Markdown" = "Genera la documentación en Markdown"
+"Render documentation as Plaintext" = "Genera la documentación en texto sin formato"
+"Language of the documentation (default: the system language)" = "Idioma de la documentación (por defecto: el idioma del sistema)"
+"Build identities from one or more paths" = "Genera los currículums a partir de uno o más archivos"
+"One or more identity paths" = "Uno o más archivos de identidad"
+"Only build this language; can be repeated (default: all in the identity)" = "Genera solo este idioma; se puede repetir (por defecto: todos los de la identidad)"
+"Remove generated artifacts" = "Elimina los archivos generados"
+"Remove all artifacts, including caches and intermediates" = "Elimina todos los archivos, incluidos los intermedios y de caché"
+
+# From argparse
+"usage: " = "uso: "
+"options" = "opciones"
+"positional arguments" = "argumentos posicionales"
+"show this help message and exit" = "muestra este mensaje de ayuda y termina"
+"%(prog)s: error: %(message)s\n" = "%(prog)s: error: %(message)s\n"
+"argument %(argument_name)s: %(message)s" = "argumento %(argument_name)s: %(message)s"
+"the following arguments are required: %s" = "los siguientes argumentos son obligatorios: %s"
+"unrecognized arguments: %s" = "argumentos no reconocidos: %s"
+"not allowed with argument %s" = "no permitido con el argumento %s"
+"expected one argument" = "se esperaba un argumento"
+"expected at least one argument" = "se esperaba al menos un argumento"
+"ignored explicit argument %r" = "argumento explícito ignorado: %r"
+"invalid choice: %(value)r (choose from %(choices)s)" = "opción inválida: %(value)r (elija entre %(choices)s)"
+"invalid choice: %(value)r, maybe you meant %(closest)r? (choose from %(choices)s)" = "opción inválida: %(value)r, ¿quiso decir %(closest)r? (elija entre %(choices)s)"
+"ambiguous option: %(option)s could match %(matches)s" = "opción ambigua: %(option)s puede ser %(matches)s"
+
+[docs]
+"Fields" = "Campos"
+"Optional" = "Opcional"
+"see" = "ver"
+"Default" = "Por defecto"
+"Note" = "Nota"
+"Warning" = "Advertencia"
+
+# Config
+"Root of the configuration file; contains every other model" = "Raíz del archivo de configuración; contiene todos los demás modelos"
+"Personal details of the CV owner" = "Datos personales del titular del currículum"
+"Settings that customize how the CV is rendered" = "Ajustes que personalizan cómo se genera el currículum"
+"CV profiles; each one is rendered to its own file" = "Perfiles del currículum; cada uno se genera en su propio archivo"
+
+# Identity
+"Personal details that identify the CV owner" = "Datos personales que identifican al titular del currículum"
+"Given name(s) of the person" = "Nombre(s) de la persona"
+"Family name(s) of the person; all but the last are abbreviated when shortened" = "Apellido(s) de la persona; todos menos el último se abrevian en la forma corta"
+"Abbreviate all but the last family name in the CV heading (e.g. John R. Doe); set to false to print the full name" = "Abrevia todos los apellidos menos el último en el encabezado del currículum (p. ej., John R. Doe); use false para mostrar el nombre completo"
+"Write the family name before the given name, as in Japanese; can be set per language (e.g. family_name_first.ja = true). Katakana names are joined with a middle dot unless this is set" = "Escribe el apellido antes del nombre, como en japonés; se puede definir por idioma (p. ej., family_name_first.ja = true). Los nombres en katakana se unen con un punto medio, salvo que se active esta opción"
+"Contact details shown below the CV title" = "Datos de contacto mostrados bajo el título del currículum"
+
+# Contact
+"Ways to reach the CV owner; every field is optional" = "Formas de contactar con el titular del currículum; todos los campos son opcionales"
+"Email address" = "Dirección de correo electrónico"
+"Phone number, written as it should appear (e.g. +55 12 91234-5678)" = "Número de teléfono, escrito como debe aparecer (p. ej., +55 12 91234-5678)"
+"Where the person lives (e.g. São José dos Campos, SP)" = "Dónde vive la persona (p. ej., São José dos Campos, SP)"
+"Personal website or portfolio URL" = "URL del sitio web personal o portafolio"
+"GitHub username or profile URL" = "Nombre de usuario o URL del perfil de GitHub"
+"LinkedIn handle or profile URL" = "Nombre de usuario o URL del perfil de LinkedIn"
+
+# Meta
+'Languages to build every profile in; any value can then be a table with a translation per language (e.g. role.en = "Developer")' = "Idiomas en los que se genera cada perfil; cualquier valor puede ser entonces una tabla con una traducción por idioma (p. ej., role.en = \"Developer\")"
+"Optional overrides applied to template values" = "Sustituciones opcionales aplicadas a los valores de la plantilla"
+
+# Overrides
+"Values that replace the template defaults" = "Valores que sustituyen a los predeterminados de la plantilla"
+"Supported title keys: document (PDF title), skills, languages, experience, projects, education" = "Claves de título admitidas: document (título del PDF), skills, languages, experience, projects, education"
+"Maps a section key to the title rendered in its place" = "Asocia la clave de una sección con el título mostrado en su lugar"
+
+# Profile
+"One version of the CV; an identity can have several, each with its own sections" = "Una versión del currículum; una identidad puede tener varias, cada una con sus propias secciones"
+"Profile name; used to build the output file name unless slug is set" = "Nombre del perfil; se usa en el nombre del archivo generado, salvo que se defina slug"
+"Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "Base del nombre del archivo generado (sin el prefijo cv-, ni el sufijo de idioma cuando se define meta.languages); debe ser única entre todos los perfiles generados"
+"Scoped skill lists" = "Listas de habilidades agrupadas por categoría"
+"Language proficiencies" = "Dominio de idiomas"
+"Professional experience entries" = "Experiencias profesionales"
+"Project entries" = "Proyectos"
+"Education entries" = "Formaciones académicas"
+
+# Skills
+"A list of skills grouped under a scope" = "Una lista de habilidades agrupadas en una categoría"
+"Category the skills belong to" = "Categoría a la que pertenecen las habilidades"
+"Skills listed under this scope" = "Habilidades incluidas en esta categoría"
+
+# Language
+"A language proficiency; the test details are optional" = "El dominio de un idioma; los datos del examen son opcionales"
+"Name of the language" = "Nombre del idioma"
+"Proficiency level (e.g. Fluent, Basic)" = "Nivel de dominio (p. ej., Fluido, Básico)"
+"Name of the proficiency test taken (e.g. TOEFL)" = "Nombre del examen de dominio realizado (p. ej., TOEFL)"
+"Label shown before the test code (e.g. Registration)" = "Etiqueta mostrada antes del código del examen (p. ej., Registro)"
+"Code that proves the test result" = "Código que acredita el resultado del examen"
+
+# Experience
+"A professional experience entry; the location, end date and actions are optional" = "Una experiencia profesional; la ubicación, la fecha de fin y las acciones son opcionales"
+"Company or contractor the work was done for" = "Empresa o contratante para quien se realizó el trabajo"
+"Position held" = "Puesto ocupado"
+"Where the work took place" = "Dónde se realizó el trabajo"
+"When the position started; YYYY-MM is spelled out when meta.languages is set" = "Cuándo empezó el puesto; AAAA-MM se escribe con palabras cuando se define meta.languages"
+"When the position ended, like start; omit if it is ongoing" = "Cuándo terminó el puesto, con el mismo formato que start; omítalo si es el actual"
+"Responsibilities and achievements, one per item" = "Responsabilidades y logros, uno por elemento"
+
+# Project
+"A project entry, currently aimed at software; the language is optional" = "Un proyecto, actualmente orientado a software; el lenguaje es opcional"
+"Name of the project" = "Nombre del proyecto"
+"Main programming language used" = "Principal lenguaje de programación utilizado"
+"Project highlights, one per item" = "Aspectos destacados del proyecto, uno por elemento"
+
+# Education
+"A school or university course, from primary to higher education" = "Un curso escolar o universitario, desde la educación primaria hasta la superior"
+"Name of the school or university" = "Nombre de la escuela o universidad"
+"Where the institution is located" = "Dónde se encuentra la institución"
+"Degree or education level (e.g. Bachelor's)" = "Título o nivel educativo (p. ej., Grado)"
+"Name of the course or program" = "Nombre del curso o programa"
+"When the course started; YYYY-MM is spelled out when meta.languages is set" = "Cuándo empezó el curso; AAAA-MM se escribe con palabras cuando se define meta.languages"
+"When the course ended or is expected to end, like start" = "Cuándo terminó o se espera que termine el curso, con el mismo formato que start"

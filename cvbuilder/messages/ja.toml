@@ -1,0 +1,117 @@
+# Translations keyed by the English text; what is not here is shown in English
+
+[cli]
+"Curriculum Builder" = "職務経歴書ビルダー"
+"Show the schema documentation" = "スキーマのドキュメントを表示します"
+"Render documentation as Markdown" = "ドキュメントを Markdown で出力します"
+"Render documentation as Plaintext" = "ドキュメントをプレーンテキストで出力します"
+"Language of the documentation (default: the system language)" = "ドキュメントの言語（デフォルト: システムの言語）"
+"Build identities from one or more paths" = "1 つ以上のファイルから職務経歴書を生成します"
+"One or more identity paths" = "1 つ以上の identity ファイル"
+"Only build this language; can be repeated (default: all in the identity)" = "この言語のみを生成します。複数回指定できます（デフォルト: identity のすべての言語）"
+"Remove generated artifacts" = "生成されたファイルを削除します"
+"Remove all artifacts, including caches and intermediates" = "キャッシュや中間ファイルを含むすべてのファイルを削除します"
+
+# From argparse
+"usage: " = "使い方: "
+"options" = "オプション"
+"positional arguments" = "位置引数"
+"show this help message and exit" = "このヘルプメッセージを表示して終了します"
+"%(prog)s: error: %(message)s\n" = "%(prog)s: エラー: %(message)s\n"
+"argument %(argument_name)s: %(message)s" = "引数 %(argument_name)s: %(message)s"
+"the following arguments are required: %s" = "次の引数は必須です: %s"
+"unrecognized arguments: %s" = "認識できない引数: %s"
+"not allowed with argument %s" = "引数 %s と同時には使用できません"
+"expected one argument" = "引数が 1 つ必要です"
+"expected at least one argument" = "引数が 1 つ以上必要です"
+"ignored explicit argument %r" = "明示的な引数は無視されました: %r"
+"invalid choice: %(value)r (choose from %(choices)s)" = "無効な選択: %(value)r（%(choices)s から選択してください）"
+"invalid choice: %(value)r, maybe you meant %(closest)r? (choose from %(choices)s)" = "無効な選択: %(value)r。もしかして %(closest)r ですか？（%(choices)s から選択してください）"
+"ambiguous option: %(option)s could match %(matches)s" = "あいまいなオプション: %(option)s は %(matches)s に一致する可能性があります"
+
+[docs]
+"Fields" = "フィールド"
+"Optional" = "任意"
+"see" = "参照:"
+"Default" = "デフォルト"
+"Note" = "注記"
+"Warning" = "警告"
+
+# Config
+"Root of the configuration file; contains every other model" = "設定ファイルのルート。他のすべてのモデルを含みます"
+"Personal details of the CV owner" = "職務経歴書の本人の個人情報"
+"Settings that customize how the CV is rendered" = "職務経歴書の生成方法をカスタマイズする設定"
+"CV profiles; each one is rendered to its own file" = "職務経歴書のプロファイル。それぞれ個別のファイルに生成されます"
+
+# Identity
+"Personal details that identify the CV owner" = "職務経歴書の本人を特定する個人情報"
+"Given name(s) of the person" = "名"
+"Family name(s) of the person; all but the last are abbreviated when shortened" = "姓。短縮時は最後のもの以外が省略されます"
+"Abbreviate all but the last family name in the CV heading (e.g. John R. Doe); set to false to print the full name" = "職務経歴書の見出しで、最後の姓以外をイニシャルにします（例: John R. Doe）。氏名をすべて表示するには false を指定します"
+"Write the family name before the given name, as in Japanese; can be set per language (e.g. family_name_first.ja = true). Katakana names are joined with a middle dot unless this is set" = "日本語のように姓を名の前に書きます。言語ごとに設定できます（例: family_name_first.ja = true）。この設定が有効でない場合、カタカナの氏名は中黒でつながれます"
+"Contact details shown below the CV title" = "職務経歴書のタイトルの下に表示される連絡先"
+
+# Contact
+"Ways to reach the CV owner; every field is optional" = "本人への連絡方法。すべてのフィールドは任意です"
+"Email address" = "メールアドレス"
+"Phone number, written as it should appear (e.g. +55 12 91234-5678)" = "電話番号。表示したい形式で記入します（例: +55 12 91234-5678）"
+"Where the person lives (e.g. São José dos Campos, SP)" = "居住地（例: São José dos Campos, SP）"
+"Personal website or portfolio URL" = "個人サイトまたはポートフォリオの URL"
+"GitHub username or profile URL" = "GitHub のユーザー名またはプロフィールの URL"
+"LinkedIn handle or profile URL" = "LinkedIn のユーザー名またはプロフィールの URL"
+
+# Meta
+'Languages to build every profile in; any value can then be a table with a translation per language (e.g. role.en = "Developer")' = "各プロファイルを生成する言語。設定すると、どの値も言語ごとの翻訳を持つテーブルにできます（例: role.en = \"Developer\"）"
+"Optional overrides applied to template values" = "テンプレートの値に適用される任意の上書き設定"
+
+# Overrides
+"Values that replace the template defaults" = "テンプレートのデフォルトを置き換える値"
+"Supported title keys: document (PDF title), skills, languages, experience, projects, education" = "使用できるタイトルのキー: document（PDF のタイトル）, skills, languages, experience, projects, education"
+"Maps a section key to the title rendered in its place" = "セクションのキーと、代わりに表示するタイトルの対応表"
+
+# Profile
+"One version of the CV; an identity can have several, each with its own sections" = "職務経歴書の 1 つのバージョン。1 つの identity に複数作成でき、それぞれ独自のセクションを持ちます"
+"Profile name; used to build the output file name unless slug is set" = "プロファイル名。slug が設定されていない場合、出力ファイル名に使われます"
+"Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "出力ファイル名の基本部分（接頭辞 cv- と、meta.languages 設定時の言語の接尾辞は含みません）。生成されるすべてのプロファイルで一意でなければなりません"
+"Scoped skill lists" = "カテゴリーごとのスキル一覧"
+"Language proficiencies" = "語学力"
+"Professional experience entries" = "職務経歴"
+"Project entries" = "プロジェクト"
+"Education entries" = "学歴"
+
+# Skills
+"A list of skills grouped under a scope" = "カテゴリーごとにまとめたスキルの一覧"
+"Category the skills belong to" = "スキルが属するカテゴリー"
+"Skills listed under this scope" = "このカテゴリーに含まれるスキル"
+
+# Language
+"A language proficiency; the test details are optional" = "語学力の項目。試験の情報は任意です"
+"Name of the language" = "言語名"
+"Proficiency level (e.g. Fluent, Basic)" = "習熟度（例: 流暢、初級）"
+"Name of the proficiency test taken (e.g. TOEFL)" = "受験した語学試験の名称（例: TOEFL）"
+"Label shown before the test code (e.g. Registration)" = "試験コードの前に表示するラベル（例: 登録番号）"
+"Code that proves the test result" = "試験結果を証明するコード"
+
+# Experience
+"A professional experience entry; the location, end date and actions are optional" = "職務経歴の項目。勤務地、終了日、業務内容は任意です"
+"Company or contractor the work was done for" = "勤務先または委託元の会社"
+"Position held" = "役職・職種"
+"Where the work took place" = "勤務地"
+"When the position started; YYYY-MM is spelled out when meta.languages is set" = "開始時期。meta.languages を設定すると、YYYY-MM は言語に合わせた表記になります"
+"When the position ended, like start; omit if it is ongoing" = "終了時期。形式は start と同じです。在職中の場合は省略します"
+"Responsibilities and achievements, one per item" = "担当業務と実績。1 項目につき 1 つ"
+
+# Project
+"A project entry, currently aimed at software; the language is optional" = "プロジェクトの項目。現在はソフトウェア向けです。言語は任意です"
+"Name of the project" = "プロジェクト名"
+"Main programming language used" = "主に使用したプログラミング言語"
+"Project highlights, one per item" = "プロジェクトの要点。1 項目につき 1 つ"
+
+# Education
+"A school or university course, from primary to higher education" = "初等教育から高等教育までの学歴の項目"
+"Name of the school or university" = "学校名または大学名"
+"Where the institution is located" = "学校の所在地"
+"Degree or education level (e.g. Bachelor's)" = "学位または教育課程（例: 学士）"
+"Name of the course or program" = "学科または課程の名称"
+"When the course started; YYYY-MM is spelled out when meta.languages is set" = "開始時期。meta.languages を設定すると、YYYY-MM は言語に合わせた表記になります"
+"When the course ended or is expected to end, like start" = "修了時期または修了予定時期。形式は start と同じです"
