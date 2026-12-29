@@ -2,6 +2,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 from cvbuilder.constants import PROJECT, PROJECT_DESCRIPTION
+from cvbuilder.localization import LOCALES
 from cvbuilder.version import version
 
 PARSER = ArgumentParser(prog=PROJECT, epilog=f"{PROJECT_DESCRIPTION} v{version}")
@@ -45,6 +46,15 @@ build.add_argument(
     type=Path,
     nargs="+",
     help="One or more identity paths",
+)
+
+build.add_argument(
+    "-l",
+    "--lang",
+    dest="languages",
+    action="append",
+    choices=LOCALES,
+    help="Only build this language; can be repeated (default: all in the identity)",
 )
 
 # Clean

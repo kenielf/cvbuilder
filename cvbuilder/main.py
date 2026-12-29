@@ -30,26 +30,38 @@ def main():
             for identity in args.paths:
                 p = Path(identity)
                 try:
-                    config = parse_config(p)
-
-                    for profile in config.profile:
-                        target = profile.target_path()
-                        owner = f"{p.name}: {profile.name}"
-                        if target in targets:
-                            error(
-                                f"Profile '{owner}' would overwrite '{targets[target]}' "
-                                f"({target}); set a unique 'slug' on one of them"
+                    configs = parse_config(p)
+                    for language in args.languages or []:
+                        if language not in configs:
+                            raise ConfigError(
+                                f"'{p.name}' does not have '{language}' at meta.languages"
                             )
-                            failures.append(owner)
+
+                    for language, config in configs.items():
+                        if args.languages and language not in args.languages:
                             continue
-                        targets[target] = owner
-                        info(f"Compiling Profile: {profile.name}")
-                        try:
-                            pdf = build(config, profile)
-                            info(f"Saved to {pdf}")
-                        except CompilationFailure as e:
-                            error(str(e))
-                            failures.append(owner)
+                        for profile in config.profile:
+                            target = profile.target_path(language)
+                            label = profile.name + (
+                                f" ({language})" if language else ""
+                            )
+                            owner = f"{p.name}: {label}"
+                            if target in targets:
+                                error(
+                                    f"Profile '{owner}' would overwrite "
+                                    f"'{targets[target]}' ({target}); "
+                                    "set a unique 'slug' on one of them"
+                                )
+                                failures.append(owner)
+                                continue
+                            targets[target] = owner
+                            info(f"Compiling Profile: {label}")
+                            try:
+                                pdf = build(config, profile, language)
+                                info(f"Saved to {pdf}")
+                            except CompilationFailure as e:
+                                error(str(e))
+                                failures.append(owner)
                 except ConfigError as e:
                     error(f"{type(e).__name__}: {e}")
                     failures.append(p.name)

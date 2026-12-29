@@ -1,0 +1,14 @@
+# Without babel: luatexja already breaks Japanese lines, and there is no hyphenation
+tag = "ja"
+
+present = "現在"
+date = "{year}年{month}月"
+months = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+
+[titles]
+document = "職務経歴書"
+skills = "スキル"
+languages = "語学力"
+experience = "職務経歴"
+projects = "プロジェクト"
+education = "学歴"

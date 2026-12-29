@@ -1,0 +1,17 @@
+babel = "polish"
+tag = "pl"
+
+present = "obecnie"
+date = "{month} {year}"
+months = [
+    "styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec",
+    "lipiec", "sierpień", "wrzesień", "październik", "listopad", "grudzień",
+]
+
+[titles]
+document = "Curriculum vitae"
+skills = "Umiejętności"
+languages = "Języki"
+experience = "Doświadczenie zawodowe"
+projects = "Projekty"
+education = "Wykształcenie"

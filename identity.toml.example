@@ -1,4 +1,15 @@
 # vi: ft=toml
+
+# Every profile is built once per language, to cv-<slug>-<language>.pdf
+# Remove this section to write the CV in a single language
+[meta]
+languages = ["en", "pt"]
+
+# Section titles are already translated, but can still be replaced:
+# [meta.overrides.titles]
+# skills.en = "Core Skills"
+# skills.pt = "Principais Competências"
+
 [identity]
 first_name = "John"
 family_name = "Random Doe"
@@ -11,52 +22,69 @@ github = "johndoe"
 linkedin = "john-doe"
 
 [[profile]]
-name = "Customer Service Representative"
+# Any value can be translated, plain ones are the same in every language
+name.en = "Customer Service Representative"
+name.pt = "Representante de Atendimento ao Cliente"
+slug = "customer-service"
 
 [[profile.skills]]
-scope = "Customer Service"
-values = [
+scope.en = "Customer Service"
+scope.pt = "Atendimento ao Cliente"
+values.en = [
     "Customer Support",
     "Issue Resolution",
     "Call Handling",
     "Complaint Management",
     "Order Processing"
 ]
-
-[[profile.skills]]
-scope = "Tools"
-values = [
-    "CRM Systems",
-    "Email Support Platforms",
-    "Ticketing Systems"
+values.pt = [
+    "Suporte ao Cliente",
+    "Resolução de Problemas",
+    "Atendimento Telefônico",
+    "Gestão de Reclamações",
+    "Processamento de Pedidos"
 ]
 
 [[profile.skills]]
-scope = "General Skills"
+scope.en = "Tools"
+scope.pt = "Ferramentas"
+# Items can be translated on their own, each one must fit in a single line
 values = [
-    "Written Communication",
-    "Verbal Communication",
-    "Time Management",
-    "Problem Solving"
+    "Zendesk",
+    "Salesforce",
+    { en = "Spreadsheets", pt = "Planilhas" }
 ]
 
 [[profile.language]]
-name = "English"
-level = "Fluent"
+name.en = "English"
+name.pt = "Inglês"
+level.en = "Fluent"
+level.pt = "Fluente"
 
 [[profile.language]]
-name = "Portuguese"
-level = "Basic"
+name.en = "Portuguese"
+name.pt = "Português"
+level.en = "Basic"
+level.pt = "Básico"
 
 [[profile.experience]]
 at = "Retail Support Center"
-role = "Customer Service Representative"
+role.en = "Customer Service Representative"
+role.pt = "Representante de Atendimento ao Cliente"
 location = "São José dos Campos, SP"
+# Written as "March 2021" and "Março de 2021"
 start = "2021-03"
+# Omit the end if the position is ongoing, "Present" or "Atual" is shown instead
 end = "2024-02"
-actions = [
+actions.en = [
     "Handled inbound customer inquiries via phone and email",
     "Resolved billing and order issues following company procedures",
     "Escalated complex cases to senior support when required",
     "Maintained accurate records in the CRM system"
+]
+actions.pt = [
+    "Atendi solicitações de clientes por telefone e e-mail",
+    "Resolvi problemas de cobrança e pedidos seguindo os procedimentos da empresa",
+    "Encaminhei casos complexos ao suporte sênior quando necessário",
+    "Mantive registros precisos no sistema de CRM"
 ]

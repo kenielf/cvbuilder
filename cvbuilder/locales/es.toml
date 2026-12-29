@@ -1,0 +1,17 @@
+babel = "spanish"
+tag = "es"
+
+present = "actualidad"
+date = "{month} de {year}"
+months = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+]
+
+[titles]
+document = "Currículum"
+skills = "Habilidades"
+languages = "Idiomas"
+experience = "Experiencia profesional"
+projects = "Proyectos"
+education = "Formación académica"

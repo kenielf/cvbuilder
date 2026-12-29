@@ -1,0 +1,17 @@
+babel = "english"
+tag = "en-US"
+
+present = "Present"
+date = "{month} {year}"
+months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+
+[titles]
+document = "Curriculum"
+skills = "Skills"
+languages = "Languages"
+experience = "Professional Experience"
+projects = "Projects"
+education = "Education"

@@ -20,6 +20,9 @@ Personal details that identify the CV owner
 - **shorten_name**: `bool`
   - Abbreviate all but the last family name in the CV heading (e.g. John R. Doe); set to false to print the full name
   - Default: True
+- **family_name_first**: `bool`
+  - Write the family name before the given name, as in Japanese; can be set per language (e.g. family_name_first.ja = true). Katakana names are joined with a middle dot unless this is set
+  - Default: False
 - **contact**: `Contact (Optional)` (see [Contact](#Contact))
   - Contact details shown below the CV title
 
@@ -44,6 +47,8 @@ Ways to reach the CV owner; every field is optional
 <a id="meta"></a>
 Settings that customize how the CV is rendered
 ### Fields
+- **languages**: `list[str] (Optional)`
+  - Languages to build every profile in (supported: de, en, es, fr, it, ja, nl, pl, pt); any value can then be a table with a translation per language (e.g. role.en = "Developer")
 - **overrides**: `Overrides (Optional)` (see [Overrides](#Overrides))
   - Optional overrides applied to template values
 
@@ -61,7 +66,7 @@ One version of the CV; an identity can have several, each with its own sections
 - **name**: `str`
   - Profile name; used to build the output file name unless slug is set
 - **slug**: `str (Optional)`
-  - Output file name stem (without the cv- prefix); must be unique across all built profiles
+  - Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles
 - **skills**: `list[Skills] (Optional)` (see [Skills](#Skills))
   - Scoped skill lists
 - **language**: `list[Language] (Optional)` (see [Language](#Language))
@@ -86,9 +91,9 @@ A school or university course, from primary to higher education
 - **course**: `str`
   - Name of the course or program
 - **start**: `str`
-  - When the course started
+  - When the course started; YYYY-MM is spelled out when meta.languages is set
 - **end**: `str`
-  - When the course ended or is expected to end
+  - When the course ended or is expected to end, like start
 
 ## Experience
 <a id="experience"></a>
@@ -101,9 +106,9 @@ A professional experience entry; the location, end date and actions are optional
 - **location**: `str (Optional)`
   - Where the work took place
 - **start**: `str`
-  - When the position started
+  - When the position started; YYYY-MM is spelled out when meta.languages is set
 - **end**: `str (Optional)`
-  - When the position ended; omit if it is ongoing
+  - When the position ended, like start; omit if it is ongoing
 - **actions**: `list[str] (Optional)`
   - Responsibilities and achievements, one per item
 

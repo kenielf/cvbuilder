@@ -1,0 +1,17 @@
+babel = "italian"
+tag = "it"
+
+present = "oggi"
+date = "{month} {year}"
+months = [
+    "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+    "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre",
+]
+
+[titles]
+document = "Curriculum vitae"
+skills = "Competenze"
+languages = "Lingue"
+experience = "Esperienza professionale"
+projects = "Progetti"
+education = "Formazione"

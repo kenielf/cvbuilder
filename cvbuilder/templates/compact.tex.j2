@@ -11,6 +11,12 @@
 \DeclareFontShape{JT3}{mc}{solid}{n}{<->ssub*mc/m/n}{}
 \DeclareFontShape{JY3}{mc}{regular}{n}{<->ssub*mc/m/n}{}
 \DeclareFontShape{JT3}{mc}{regular}{n}{<->ssub*mc/m/n}{}
+{%- if locale.babel %}
+
+% Hyphenation; shorthands would change the meaning of characters such as ", and
+% without provide=* some languages also restyle the lists and punctuation
+\usepackage[{{ locale.babel }},shorthands=off,provide=*]{babel}
+{%- endif %}
 
 % Pagestyle
 \usepackage{fancyhdr}
@@ -40,8 +46,11 @@
     filecolor=magenta,
     urlcolor=blue,
     pdfauthor={ {{- config.identity.get_full_name() -}} },
-    pdftitle={ {{- config.get_override("document") | default("Curriculum", true) }} - {{ config.identity.get_full_name() -}} },
+    pdftitle={ {{- config.get_override("document") or locale.titles.document }} - {{ config.identity.get_full_name() -}} },
     pdfpagemode=FullScreen,
+{%- if locale.tag %}
+    pdflang={ {{- locale.tag -}} },
+{%- endif %}
 }
 \urlstyle{same}
 
@@ -112,7 +121,7 @@
 
 % Proficiency: \proficiency{language}{methodology}{score}{validation number}
 \newcommand{\proficiency}[4]{
-    \textbf{#1\ifstrempty{#2}{:}{ \textit(#2):}} #3 \hfill #4
+    \textbf{#1\ifstrempty{#2}{:}{ \textit{(#2)}:}} #3 \hfill #4
 }
 
 % Education: \education{name}{location}{type}{start}{end}
@@ -152,14 +161,14 @@
 
 {% if profile.skills %}
 % Skills
-\fsec{ {{- config.get_override("skills") | default("Skills", true) -}} }
+\fsec{ {{- config.get_override("skills") or locale.titles.skills -}} }
 {%- for skill in profile.skills %}
     \topic{ {{- skill.scope -}} }{ {{- ", ".join(skill.values) -}} }
 {% endfor %}{% endif %}
 
 {% if profile.language %}
 % Language Proficiency
-\fsec{ {{- config.get_override("languages") | default("Languages", true) -}} }
+\fsec{ {{- config.get_override("languages") or locale.titles.languages -}} }
 
 {%- for language in profile.language %}
     \proficiency{
@@ -177,7 +186,7 @@
 
 {% if profile.experience %}
 % Professional Experience
-\fsec{ {{- config.get_override("experience") | default("Professional Experience", true) -}} }
+\fsec{ {{- config.get_override("experience") or locale.titles.experience -}} }
 {%- for experience in profile.experience %}
     \experience{
         {{- experience.at -}}
@@ -186,9 +195,9 @@
     }{
         {{- experience.location if experience.location -}}
     }{
-        {{- experience.start -}}
+        {{- locale.format_date(experience.start) -}}
     }{
-        {{- experience.end if experience.end -}}
+        {{- locale.format_date(experience.end) if experience.end else locale.present -}}
     }{
         {%- for action in experience.actions or [] %}
         \item {{ action }}
@@ -198,7 +207,7 @@
 
 {% if profile.project %}
 % Projects
-\fsec{ {{- config.get_override("projects") | default("Projects", true) -}} }
+\fsec{ {{- config.get_override("projects") or locale.titles.projects -}} }
 {%- for project in profile.project %}
     \project{ {{- project.name -}} }{ {{- project.language if project.language -}} }{
         {%- for detail in project.details %}
@@ -209,11 +218,11 @@
 
 {% if profile.education %}
 % Education
-\fsec{ {{- config.get_override("education") | default("Education", true) -}} }
+\fsec{ {{- config.get_override("education") or locale.titles.education -}} }
 {%- for education in profile.education %}
     \education{ {{- education.institution -}} }{ {{- education.location -}} }
         { {{- education.course -}} }{ {{- education.level -}} }
-        { {{- education.start -}} }{ {{- education.end -}} }
+        { {{- locale.format_date(education.start) -}} }{ {{- locale.format_date(education.end) -}} }
 {% endfor %}{% endif %}
 % --- Document: End ---
 \end{document}

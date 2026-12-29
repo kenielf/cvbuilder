@@ -1,0 +1,17 @@
+babel = "brazilian"
+tag = "pt-BR"
+
+present = "Atual"
+date = "{month} de {year}"
+months = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+]
+
+[titles]
+document = "Currículo"
+skills = "Competências"
+languages = "Idiomas"
+experience = "Experiência Profissional"
+projects = "Projetos"
+education = "Formação Acadêmica"

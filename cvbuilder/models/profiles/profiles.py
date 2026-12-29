@@ -18,8 +18,8 @@ class Profile(Base):
     )
     slug: str | None = Field(
         None,
-        description=f"Output file name stem (without the {TARGET_PREFIX} prefix); "
-        "must be unique across all built profiles",
+        description=f"Output file name stem (without the {TARGET_PREFIX} prefix, "
+        "nor the language suffix when meta.languages is set); must be unique across all built profiles",
     )
     skills: list[Skills] | None = Field(None, description="Scoped skill lists")
     language: list[Language] | None = Field(None, description="Language proficiencies")
@@ -29,7 +29,8 @@ class Profile(Base):
     project: list[Project] | None = Field(None, description="Project entries")
     education: list[Education] | None = Field(None, description="Education entries")
 
-    def target_path(self) -> str:
+    def target_path(self, language: str | None = None) -> str:
         stem = self.slug or self.name
         stem = re.sub(r"[^\w.-]+", "-", stem.lower()).strip("-.")
-        return f"{TARGET_PREFIX}{stem or 'profile'}.tex"
+        suffix = f"-{language}" if language else ""
+        return f"{TARGET_PREFIX}{stem or 'profile'}{suffix}.tex"

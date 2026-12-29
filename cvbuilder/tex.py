@@ -7,6 +7,7 @@ from subprocess import CalledProcessError, TimeoutExpired, run
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError
 
 from cvbuilder.constants import PROJECT, TARGET_PREFIX
+from cvbuilder.localization import get_locale
 from cvbuilder.logs import debug, error, warn
 from cvbuilder.models.config import Config
 from cvbuilder.models.profiles.profiles import Profile
@@ -202,8 +203,8 @@ def compile(p: Path, name: str, is_rerun: bool = False):
         ) from e
 
 
-def build(c: Config, p: Profile) -> Path:
-    """Build a profile and return the path of the resulting PDF."""
+def build(c: Config, p: Profile, language: str | None = None) -> Path:
+    """Build a profile, already in the given language, and return the path of the resulting PDF."""
     try:
         BUILD_PATH.mkdir(parents=True, exist_ok=True)
     except OSError as e:
@@ -213,9 +214,13 @@ def build(c: Config, p: Profile) -> Path:
 
     try:
         # TODO: Override this in the user data/configuration
-        path = BUILD_PATH / p.target_path()
+        path = BUILD_PATH / p.target_path(language)
         with open(path, "w", encoding="utf-8") as file:
-            file.write(ENV.get_template(DEFAULT_TEMPLATE).render(config=c, profile=p))
+            file.write(
+                ENV.get_template(DEFAULT_TEMPLATE).render(
+                    config=c, profile=p, locale=get_locale(language)
+                )
+            )
         compile(path, p.name)
         return path.with_suffix(".pdf")
     except CompilationFailure:

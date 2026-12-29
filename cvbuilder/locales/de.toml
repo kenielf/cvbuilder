@@ -1,0 +1,17 @@
+babel = "ngerman"
+tag = "de"
+
+present = "heute"
+date = "{month} {year}"
+months = [
+    "Januar", "Februar", "März", "April", "Mai", "Juni",
+    "Juli", "August", "September", "Oktober", "November", "Dezember",
+]
+
+[titles]
+document = "Lebenslauf"
+skills = "Kenntnisse"
+languages = "Sprachkenntnisse"
+experience = "Berufserfahrung"
+projects = "Projekte"
+education = "Ausbildung"

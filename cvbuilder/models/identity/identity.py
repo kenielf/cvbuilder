@@ -1,3 +1,5 @@
+import re
+
 from cvbuilder.models import Base, Field
 from cvbuilder.models.identity.contact import Contact
 
@@ -13,25 +15,32 @@ class Identity(Base):
         description="Abbreviate all but the last family name in the CV heading "
         "(e.g. John R. Doe); set to false to print the full name",
     )
+    family_name_first: bool = Field(
+        False,
+        description="Write the family name before the given name, as in Japanese; can be "
+        "set per language (e.g. family_name_first.ja = true). Katakana names are joined "
+        "with a middle dot unless this is set",
+    )
     contact: Contact | None = Field(
         None, description="Contact details shown below the CV title"
     )
 
-    def get_full_name(self, shorten: bool = False):
-        if shorten:
-            split = self.family_name.split(" ")
-            if len(split) > 1:
-                return " ".join(
-                    (
-                        self.first_name,
-                        " ".join(
-                            [
-                                f"{x[0]}."
-                                for x in self.family_name.split(" ")[:-1]
-                                if x[0].isupper()
-                            ]
-                        ),
-                        self.family_name.split(" ")[-1],
-                    )
-                )
-        return f"{self.first_name} {self.family_name}"
+    def _shorten_family_name(self) -> str:
+        *names, last = self.family_name.split()
+        shortened = []
+        for name in names:
+            if name[0].isupper():
+                shortened.append(f"{name[0]}.")
+            elif not name[0].islower():  # Scripts without case have no initials
+                shortened.append(name)
+        return " ".join([*shortened, last])
+
+    def get_full_name(self, shorten: bool = False) -> str:
+        family_name = self._shorten_family_name() if shorten else self.family_name
+        if self.family_name_first:
+            return f"{family_name} {self.first_name}"
+        full_name = f"{self.first_name} {family_name}"
+        # NOTE: Foreign names in katakana have their parts separated by a middle dot
+        if re.fullmatch(r"[ァ-ヺー・\s]+", full_name):
+            return "・".join(full_name.split())
+        return full_name
