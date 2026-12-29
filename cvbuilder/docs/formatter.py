@@ -28,7 +28,11 @@ class FieldMetaFormatter(Protocol):
 
 
 class FieldAnchorFormatter(Protocol):
-    def __call__(self, name: str) -> str: ...
+    def __call__(self, name: str, see: str) -> str: ...
+
+
+class NoteFormatter(Protocol):
+    def __call__(self, label: str, text: str) -> str: ...
 
 
 class FormatterMap(TypedDict):
@@ -39,3 +43,4 @@ class FormatterMap(TypedDict):
     field: FieldFormatter
     field_meta: FieldMetaFormatter
     field_anchor: FieldAnchorFormatter
+    note: NoteFormatter

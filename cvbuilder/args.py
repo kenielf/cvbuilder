@@ -1,11 +1,23 @@
+import argparse
 from argparse import ArgumentParser
 from pathlib import Path
 
 from cvbuilder.constants import PROJECT, PROJECT_DESCRIPTION
 from cvbuilder.localization import LOCALES
+from cvbuilder.translation import LANGUAGES, get_system_language, translate
 from cvbuilder.version import version
 
-PARSER = ArgumentParser(prog=PROJECT, epilog=f"{PROJECT_DESCRIPTION} v{version}")
+SYSTEM_LANGUAGE = get_system_language()
+
+
+def _(text: str) -> str:
+    return translate(text, "cli", SYSTEM_LANGUAGE)
+
+
+# NOTE: Done to avoid a compilation step
+argparse._ = _  # type: ignore[attr-defined]
+
+PARSER = ArgumentParser(prog=PROJECT, epilog=f"{_(PROJECT_DESCRIPTION)} v{version}")
 
 subparsers = PARSER.add_subparsers(
     dest="command",
@@ -13,7 +25,7 @@ subparsers = PARSER.add_subparsers(
 )
 
 # Docs
-docs = subparsers.add_parser("docs", help="Show the schema documentation")
+docs = subparsers.add_parser("docs", help=_("Show the schema documentation"))
 
 fmt = docs.add_mutually_exclusive_group()
 
@@ -22,7 +34,7 @@ fmt.add_argument(
     dest="format",
     action="store_const",
     const="markdown",
-    help="Render documentation as Markdown",
+    help=_("Render documentation as Markdown"),
 )
 
 fmt.add_argument(
@@ -30,22 +42,31 @@ fmt.add_argument(
     dest="format",
     action="store_const",
     const="plain",
-    help="Render documentation as Plaintext",
+    help=_("Render documentation as Plaintext"),
 )
 
 docs.set_defaults(format="plain")
 
+docs.add_argument(
+    "-l",
+    "--lang",
+    dest="language",
+    choices=LANGUAGES,
+    default=SYSTEM_LANGUAGE,
+    help=_("Language of the documentation (default: the system language)"),
+)
+
 # Build
 build = subparsers.add_parser(
     "build",
-    help="Build identities from one or more paths",
+    help=_("Build identities from one or more paths"),
 )
 
 build.add_argument(
     "paths",
     type=Path,
     nargs="+",
-    help="One or more identity paths",
+    help=_("One or more identity paths"),
 )
 
 build.add_argument(
@@ -54,18 +75,18 @@ build.add_argument(
     dest="languages",
     action="append",
     choices=LOCALES,
-    help="Only build this language; can be repeated (default: all in the identity)",
+    help=_("Only build this language; can be repeated (default: all in the identity)"),
 )
 
 # Clean
 clean = subparsers.add_parser(
     "clean",
-    help="Remove generated artifacts",
+    help=_("Remove generated artifacts"),
 )
 
 clean.add_argument(
     "-A",
     "--all",
     action="store_true",
-    help="Remove all artifacts, including caches and intermediates",
+    help=_("Remove all artifacts, including caches and intermediates"),
 )

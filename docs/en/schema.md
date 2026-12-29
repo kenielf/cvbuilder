@@ -47,14 +47,17 @@ Ways to reach the CV owner; every field is optional
 <a id="meta"></a>
 Settings that customize how the CV is rendered
 ### Fields
-- **languages**: `list[str] (Optional)`
-  - Languages to build every profile in (supported: de, en, es, fr, it, ja, nl, pl, pt); any value can then be a table with a translation per language (e.g. role.en = "Developer")
+- **languages**: `list[Literal['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt']] (Optional)`
+  - Languages to build every profile in; any value can then be a table with a translation per language (e.g. role.en = "Developer")
 - **overrides**: `Overrides (Optional)` (see [Overrides](#Overrides))
   - Optional overrides applied to template values
 
 ## Overrides
 <a id="overrides"></a>
 Values that replace the template defaults
+
+> **Note:** Supported title keys: document (PDF title), skills, languages, experience, projects, education
+
 ### Fields
 - **titles**: `dict[str, str] (Optional)`
   - Maps a section key to the title rendered in its place

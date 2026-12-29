@@ -10,5 +10,6 @@ FORMATTER: FormatterMap = {
         f"  {style(name, BOLD, GREEN)}: {style(type_str, ITALIC, YELLOW)}"
     ),
     "field_meta": lambda text: f"    {style(text, DIM)}",
-    "field_anchor": lambda name: f" {style(f'(see {name})', DIM)}",
+    "field_anchor": lambda name, see: f" {style(f'({see} {name})', DIM)}",
+    "note": lambda label, text: f"{style(f'{label}:', BOLD)} {text}",
 }

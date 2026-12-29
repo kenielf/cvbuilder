@@ -18,13 +18,13 @@ from cvbuilder.tex import (
 def main():
     args = PARSER.parse_args()
 
-    try:
-        tex_check()
-    except CompilerCheckFailure as e:
-        fatal(str(e))
-
     match args.command:
         case "build":
+            try:
+                tex_check()
+            except CompilerCheckFailure as e:
+                fatal(str(e))
+
             failures = []
             targets: dict[str, str] = {}
             for identity in args.paths:
@@ -78,4 +78,4 @@ def main():
                 fatal(str(e))
 
         case "docs":
-            print(render(args.format, Config))
+            print(render(args.format, Config, args.language))
