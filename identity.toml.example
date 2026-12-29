@@ -91,3 +91,44 @@ actions.pt = [
     "Encaminhei casos complexos ao suporte sênior quando necessário",
     "Mantive registros precisos no sistema de CRM"
 ]
+
+[[profile.experience]]
+at = "City Electronics"
+role.en = "Sales Assistant"
+role.pt = "Assistente de Vendas"
+location = "São José dos Campos, SP"
+start = "2019-02"
+end = "2021-02"
+actions.en = [
+    "Advised customers on products, warranties and payment options",
+    "Processed exchanges and returns at the service desk"
+]
+actions.pt = [
+    "Orientei clientes sobre produtos, garantias e formas de pagamento",
+    "Processei trocas e devoluções no balcão de atendimento"
+]
+
+[[profile.project]]
+name.en = "Support Knowledge Base"
+name.pt = "Base de Conhecimento de Suporte"
+# Software projects can also set their main programming language:
+# language = "Python"
+details.en = [
+    "Wrote and organized answers to the most frequent customer questions",
+    "Trained new team members to use and maintain the articles"
+]
+details.pt = [
+    "Escrevi e organizei respostas para as dúvidas mais frequentes dos clientes",
+    "Treinei novos membros da equipe para usar e manter os artigos"
+]
+
+[[profile.education]]
+institution.en = "Example University"
+institution.pt = "Universidade Exemplo"
+location = "São José dos Campos, SP"
+level.en = "Bachelor's Degree"
+level.pt = "Bacharelado"
+course.en = "Business Administration"
+course.pt = "Administração"
+start = "2016-02"
+end = "2019-12"

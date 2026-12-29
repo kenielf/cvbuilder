@@ -1,0 +1,23 @@
+name: Bug report
+description: Something is broken
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command output
+      description: Remove any personal data
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: See `cvbuilder --help`
+    validations:
+      required: true

@@ -1,7 +1,7 @@
 name: New language
 description: Request or propose support for a language
 title: "Language support: <language>"
-labels: ["enhancement"]
+labels: ["enhancement", "localization"]
 body:
   - type: markdown
     attributes:
