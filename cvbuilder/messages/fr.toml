@@ -74,6 +74,7 @@
 "One version of the CV; an identity can have several, each with its own sections" = "Une version du CV ; une identité peut en avoir plusieurs, chacune avec ses propres sections"
 "Profile name; used to build the output file name unless slug is set" = "Nom du profil ; utilisé pour le nom du fichier généré, sauf si slug est défini"
 "Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "Base du nom du fichier généré (sans le préfixe cv-, ni le suffixe de langue lorsque meta.languages est défini) ; doit être unique parmi tous les profils générés"
+"Sections to show first, in this order; the ones left out follow in the default order: skills, language, experience, project, education" = "Sections à afficher en premier, dans cet ordre ; celles qui sont omises suivent dans l'ordre par défaut: skills, language, experience, project, education"
 "Scoped skill lists" = "Listes de compétences regroupées par catégorie"
 "Language proficiencies" = "Compétences linguistiques"
 "Professional experience entries" = "Expériences professionnelles"

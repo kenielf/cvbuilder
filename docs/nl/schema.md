@@ -70,6 +70,8 @@ Eén versie van het cv; een identiteit kan er meerdere hebben, elk met eigen sec
   - Naam van het profiel; wordt gebruikt voor de bestandsnaam, tenzij slug is ingesteld
 - **slug**: `str (Optioneel)`
   - Basis van de bestandsnaam (zonder het voorvoegsel cv- en zonder het taalachtervoegsel wanneer meta.languages is ingesteld); moet uniek zijn binnen alle gegenereerde profielen
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (Optioneel)`
+  - Secties die eerst worden getoond, in deze volgorde; de weggelaten secties volgen in de standaardvolgorde: skills, language, experience, project, education
 - **skills**: `list[Skills] (Optioneel)` (zie [Skills](#Skills))
   - Vaardigheden gegroepeerd per categorie
 - **language**: `list[Language] (Optioneel)` (zie [Language](#Language))

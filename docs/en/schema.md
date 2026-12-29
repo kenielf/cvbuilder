@@ -70,6 +70,8 @@ One version of the CV; an identity can have several, each with its own sections
   - Profile name; used to build the output file name unless slug is set
 - **slug**: `str (Optional)`
   - Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (Optional)`
+  - Sections to show first, in this order; the ones left out follow in the default order: skills, language, experience, project, education
 - **skills**: `list[Skills] (Optional)` (see [Skills](#Skills))
   - Scoped skill lists
 - **language**: `list[Language] (Optional)` (see [Language](#Language))

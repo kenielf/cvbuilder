@@ -70,6 +70,8 @@ Une version du CV ; une identité peut en avoir plusieurs, chacune avec ses prop
   - Nom du profil ; utilisé pour le nom du fichier généré, sauf si slug est défini
 - **slug**: `str (Facultatif)`
   - Base du nom du fichier généré (sans le préfixe cv-, ni le suffixe de langue lorsque meta.languages est défini) ; doit être unique parmi tous les profils générés
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (Facultatif)`
+  - Sections à afficher en premier, dans cet ordre ; celles qui sont omises suivent dans l'ordre par défaut: skills, language, experience, project, education
 - **skills**: `list[Skills] (Facultatif)` (voir [Skills](#Skills))
   - Listes de compétences regroupées par catégorie
 - **language**: `list[Language] (Facultatif)` (voir [Language](#Language))

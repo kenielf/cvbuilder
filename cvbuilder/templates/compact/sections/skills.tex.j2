@@ -1,0 +1,5 @@
+% Skills
+\fsec{ {{- config.get_override("skills") or locale.titles.skills -}} }
+{%- for skill in profile.skills %}
+    \topic{ {{- skill.scope -}} }{ {{- ", ".join(skill.values) -}} }
+{% endfor %}

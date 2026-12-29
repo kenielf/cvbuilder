@@ -70,6 +70,8 @@
   - プロファイル名。slug が設定されていない場合、出力ファイル名に使われます
 - **slug**: `str (任意)`
   - 出力ファイル名の基本部分（接頭辞 cv- と、meta.languages 設定時の言語の接尾辞は含みません）。生成されるすべてのプロファイルで一意でなければなりません
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (任意)`
+  - 最初に表示するセクション（この順序で表示）。省略したセクションはデフォルトの順序で後に続きます: skills, language, experience, project, education
 - **skills**: `list[Skills] (任意)` (参照: [Skills](#Skills))
   - カテゴリーごとのスキル一覧
 - **language**: `list[Language] (任意)` (参照: [Language](#Language))

@@ -36,7 +36,9 @@ TEX_ERROR_HINTS = {
 }
 OVERFULL_TOLERANCE = 1.0  # In points, anything below is not noticeable
 
-DEFAULT_TEMPLATE = "compact.tex.j2"
+# NOTE: A template is a directory, with a main file that includes one per section
+TEMPLATE_MAIN = "main.tex.j2"
+DEFAULT_TEMPLATE = "compact"
 
 TEX_ESCAPES = {
     **{char: f"\\{char}" for char in "#$%&_{}"},
@@ -101,14 +103,19 @@ def tex_check():
 
 
 def get_templates() -> list[str]:
-    return ENV.list_templates(filter_func=lambda name: name.endswith(".tex.j2"))
+    return sorted(f.parent.name for f in TEMPLATE_DIR.glob(f"*/{TEMPLATE_MAIN}"))
 
 
 def get_tex_dependencies(template: str) -> list[str]:
     """List the class and package files that a template loads, in any condition."""
-    source = (TEMPLATE_DIR / template).read_text(encoding="utf-8")
     # NOTE: Excludes Jinja delimiters
-    tex = "".join(value for _, kind, value in ENV.lex(source) if kind == "data")
+    tex = "\n".join(
+        "".join(value for _, kind, value in ENV.lex(source) if kind == "data")
+        for source in (
+            f.read_text(encoding="utf-8")
+            for f in sorted((TEMPLATE_DIR / template).rglob("*.tex.j2"))
+        )
+    )
     tex = re.sub(r"(?<!\\)%.*", "", tex)
 
     files = []
@@ -277,7 +284,7 @@ def build(c: Config, p: Profile, language: str | None = None) -> Path:
         path = BUILD_PATH / p.target_path(language)
         with open(path, "w", encoding="utf-8") as file:
             file.write(
-                ENV.get_template(DEFAULT_TEMPLATE).render(
+                ENV.get_template(f"{DEFAULT_TEMPLATE}/{TEMPLATE_MAIN}").render(
                     config=c, profile=p, locale=get_locale(language)
                 )
             )

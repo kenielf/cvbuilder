@@ -1,0 +1,7 @@
+% Education
+\fsec{ {{- config.get_override("education") or locale.titles.education -}} }
+{%- for education in profile.education %}
+    \education{ {{- education.institution -}} }{ {{- education.location -}} }
+        { {{- education.course -}} }{ {{- education.level -}} }
+        { {{- locale.format_date(education.start) -}} }{ {{- locale.format_date(education.end) -}} }
+{% endfor %}

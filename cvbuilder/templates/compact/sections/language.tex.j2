@@ -1,0 +1,16 @@
+% Language Proficiency
+\fsec{ {{- config.get_override("languages") or locale.titles.languages -}} }
+
+{%- for language in profile.language %}
+    \proficiency{
+        {{- language.name -}}
+    }{
+        {{- language.test if language.test -}}
+    }{
+        {{- language.level -}}
+    }{
+        {%- if language.test_registration -%}
+        \textbf{ {{- language.test_registration -}} :} {{ language.test_code -}}
+        {%- endif -%}
+    }
+{% endfor %}

@@ -64,8 +64,11 @@
 % Separator: \sep
 \newcommand{\sep}{\vspace{-0.75em}\hrule\vspace{1em}}
 
-% Section: \sec{Label}
-\newcommand{\fsec}[1]{\vspace{-1.25em}\section*{#1}\sep}
+% Section, with the line at the same height for any label: \fsec{Label}
+\newcommand{\fsec}[1]{\vspace{-0.25em}\section*{#1\vphantom{gj}}\sep}
+
+% Space between the entries of a section: \entrysep
+\newcommand{\entrysep}{\par\vspace{1em}}
 
 % Occupation: \occupation{Work}
 \newcommand{\occupation}[1]{\decoicon{\faSuitcase}\hspace{0.25em}#1}
@@ -107,7 +110,6 @@
         #6
     \end{itemize}
     }
-    \vspace{1em}
 }
 
 % Project: \project{title}{language}{details}
@@ -116,7 +118,6 @@
     \begin{itemize}[align=right]
         #3
     \end{itemize}
-    \vspace{1em}
 }
 
 % Proficiency: \proficiency{language}{methodology}{score}{validation number}
@@ -157,73 +158,12 @@
     }
 {%- endif %}
 \end{center}
-\vspace{-0.5em}
+\vspace{-1.5em}
 
-{% if profile.skills %}
-% Skills
-\fsec{ {{- config.get_override("skills") or locale.titles.skills -}} }
-{%- for skill in profile.skills %}
-    \topic{ {{- skill.scope -}} }{ {{- ", ".join(skill.values) -}} }
-{% endfor %}{% endif %}
-
-{% if profile.language %}
-% Language Proficiency
-\fsec{ {{- config.get_override("languages") or locale.titles.languages -}} }
-
-{%- for language in profile.language %}
-    \proficiency{
-        {{- language.name -}}
-    }{
-        {{- language.test if language.test -}}
-    }{
-        {{- language.level -}}
-    }{
-        {%- if language.test_registration -%}
-        \textbf{ {{- language.test_registration -}} :} {{ language.test_code -}}
-        {%- endif -%}
-    }
-{% endfor %}{% endif %}
-
-{% if profile.experience %}
-% Professional Experience
-\fsec{ {{- config.get_override("experience") or locale.titles.experience -}} }
-{%- for experience in profile.experience %}
-    \experience{
-        {{- experience.at -}}
-    }{
-        {{- experience.role -}}
-    }{
-        {{- experience.location if experience.location -}}
-    }{
-        {{- locale.format_date(experience.start) -}}
-    }{
-        {{- locale.format_date(experience.end) if experience.end else locale.present -}}
-    }{
-        {%- for action in experience.actions or [] %}
-        \item {{ action }}
-        {%- endfor %}
-    }
-{% endfor %}{% endif %}
-
-{% if profile.project %}
-% Projects
-\fsec{ {{- config.get_override("projects") or locale.titles.projects -}} }
-{%- for project in profile.project %}
-    \project{ {{- project.name -}} }{ {{- project.language if project.language -}} }{
-        {%- for detail in project.details %}
-        \item {{ detail }}
-        {%- endfor %}
-    }
-{% endfor %}{% endif %}
-
-{% if profile.education %}
-% Education
-\fsec{ {{- config.get_override("education") or locale.titles.education -}} }
-{%- for education in profile.education %}
-    \education{ {{- education.institution -}} }{ {{- education.location -}} }
-        { {{- education.course -}} }{ {{- education.level -}} }
-        { {{- locale.format_date(education.start) -}} }{ {{- locale.format_date(education.end) -}} }
-{% endfor %}{% endif %}
+% Sections
+{% for section in profile.get_sections() %}
+{% include "compact/sections/" ~ section ~ ".tex.j2" %}
+{% endfor %}
 % --- Document: End ---
 \end{document}
 

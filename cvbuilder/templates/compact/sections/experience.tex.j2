@@ -1,0 +1,22 @@
+% Professional Experience
+\fsec{ {{- config.get_override("experience") or locale.titles.experience -}} }
+{%- for experience in profile.experience %}
+    \experience{
+        {{- experience.at -}}
+    }{
+        {{- experience.role -}}
+    }{
+        {{- experience.location if experience.location -}}
+    }{
+        {{- locale.format_date(experience.start) -}}
+    }{
+        {{- locale.format_date(experience.end) if experience.end else locale.present -}}
+    }{
+        {%- for action in experience.actions or [] %}
+        \item {{ action }}
+        {%- endfor %}
+    }
+{%- if not loop.last %}
+    \entrysep
+{%- endif %}
+{% endfor %}

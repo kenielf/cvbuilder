@@ -70,6 +70,8 @@ Eine Version des Lebenslaufs; eine Identität kann mehrere haben, jede mit eigen
   - Name des Profils; wird für den Dateinamen verwendet, sofern slug nicht gesetzt ist
 - **slug**: `str (Optional)`
   - Basis des Dateinamens (ohne das Präfix cv- und ohne das Sprachsuffix, wenn meta.languages gesetzt ist); muss unter allen erstellten Profilen eindeutig sein
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (Optional)`
+  - Abschnitte, die zuerst in dieser Reihenfolge angezeigt werden; die übrigen folgen in der Standardreihenfolge: skills, language, experience, project, education
 - **skills**: `list[Skills] (Optional)` (siehe [Skills](#Skills))
   - Nach Kategorie gruppierte Kenntnisse
 - **language**: `list[Language] (Optional)` (siehe [Language](#Language))

@@ -36,6 +36,12 @@ def parse_model_error(e: ErrorDetails):
             message = (
                 f"Expected {expected} at {full}, got '{received}' ({entry}) instead"
             )
+        case "literal_error":
+            message = (
+                f"Unsupported '{entry}' at {full}, expected {e['ctx']['expected']}"
+            )
+        case "value_error":
+            message = f"{e['ctx']['error']} at {full}"
         case _:
             debug(f"Unknown error: {e['type']}")
             message = "Unknown"

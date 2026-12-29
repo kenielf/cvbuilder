@@ -74,6 +74,7 @@
 "One version of the CV; an identity can have several, each with its own sections" = "職務経歴書の 1 つのバージョン。1 つの identity に複数作成でき、それぞれ独自のセクションを持ちます"
 "Profile name; used to build the output file name unless slug is set" = "プロファイル名。slug が設定されていない場合、出力ファイル名に使われます"
 "Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "出力ファイル名の基本部分（接頭辞 cv- と、meta.languages 設定時の言語の接尾辞は含みません）。生成されるすべてのプロファイルで一意でなければなりません"
+"Sections to show first, in this order; the ones left out follow in the default order: skills, language, experience, project, education" = "最初に表示するセクション（この順序で表示）。省略したセクションはデフォルトの順序で後に続きます: skills, language, experience, project, education"
 "Scoped skill lists" = "カテゴリーごとのスキル一覧"
 "Language proficiencies" = "語学力"
 "Professional experience entries" = "職務経歴"

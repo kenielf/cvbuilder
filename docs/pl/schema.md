@@ -70,6 +70,8 @@ Jedna wersja CV; tożsamość może mieć ich kilka, każdą z własnymi sekcjam
   - Nazwa profilu; używana w nazwie pliku wynikowego, chyba że ustawiono slug
 - **slug**: `str (Opcjonalne)`
   - Podstawa nazwy pliku wynikowego (bez przedrostka cv- oraz bez przyrostka języka, gdy ustawiono meta.languages); musi być unikalna wśród wszystkich generowanych profili
+- **section_order**: `list[Literal['skills', 'language', 'experience', 'project', 'education']] (Opcjonalne)`
+  - Sekcje wyświetlane jako pierwsze, w tej kolejności; pominięte następują w kolejności domyślnej: skills, language, experience, project, education
 - **skills**: `list[Skills] (Opcjonalne)` (zobacz [Skills](#Skills))
   - Listy umiejętności pogrupowane według kategorii
 - **language**: `list[Language] (Opcjonalne)` (zobacz [Language](#Language))

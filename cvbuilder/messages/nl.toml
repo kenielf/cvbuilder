@@ -74,6 +74,7 @@
 "One version of the CV; an identity can have several, each with its own sections" = "Eén versie van het cv; een identiteit kan er meerdere hebben, elk met eigen secties"
 "Profile name; used to build the output file name unless slug is set" = "Naam van het profiel; wordt gebruikt voor de bestandsnaam, tenzij slug is ingesteld"
 "Output file name stem (without the cv- prefix, nor the language suffix when meta.languages is set); must be unique across all built profiles" = "Basis van de bestandsnaam (zonder het voorvoegsel cv- en zonder het taalachtervoegsel wanneer meta.languages is ingesteld); moet uniek zijn binnen alle gegenereerde profielen"
+"Sections to show first, in this order; the ones left out follow in the default order: skills, language, experience, project, education" = "Secties die eerst worden getoond, in deze volgorde; de weggelaten secties volgen in de standaardvolgorde: skills, language, experience, project, education"
 "Scoped skill lists" = "Vaardigheden gegroepeerd per categorie"
 "Language proficiencies" = "Taalvaardigheden"
 "Professional experience entries" = "Werkervaringen"

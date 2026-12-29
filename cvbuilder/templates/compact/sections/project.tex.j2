@@ -1,0 +1,12 @@
+% Projects
+\fsec{ {{- config.get_override("projects") or locale.titles.projects -}} }
+{%- for project in profile.project %}
+    \project{ {{- project.name -}} }{ {{- project.language if project.language -}} }{
+        {%- for detail in project.details %}
+        \item {{ detail }}
+        {%- endfor %}
+    }
+{%- if not loop.last %}
+    \entrysep
+{%- endif %}
+{% endfor %}

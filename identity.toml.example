@@ -26,6 +26,9 @@ linkedin = "john-doe"
 name.en = "Customer Service Representative"
 name.pt = "Representante de Atendimento ao Cliente"
 slug = "customer-service"
+# Sections to show first; the others follow in the default order, which is
+# skills, language, experience, project, education
+# section_order = ["experience", "skills"]
 
 [[profile.skills]]
 scope.en = "Customer Service"
