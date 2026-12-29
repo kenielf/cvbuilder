@@ -18,13 +18,20 @@ if not DATA_HOME.is_absolute():  # Unset, or invalid according to the XDG spec
     DATA_HOME = Path.home() / ".local" / "share"
 BUILD_PATH = DATA_HOME / PROJECT
 COMPILER_PROG = "lualatex"
+LOOKUP_PROG = "kpsewhich"
 COMPILER_ARGS = (
     "-interaction=nonstopmode",
     "-halt-on-error",
 )
 CLEANABLE_EXTENSIONS = {".aux", ".log", ".out", ".toc", ".lof", ".lot"}
 TEX_ABORT_MESSAGES = ("==> Fatal error occurred", "Emergency stop")
+MISSING_PACKAGE_HINT = (
+    "install the TeX package that provides it, "
+    f"'{PROJECT} check' lists all that the templates are missing"
+)
 TEX_ERROR_HINTS = {
+    ".sty' not found": MISSING_PACKAGE_HINT,
+    ".cls' not found": MISSING_PACKAGE_HINT,
     "invalid character": "remove the control character from the text",
 }
 OVERFULL_TOLERANCE = 1.0  # In points, anything below is not noticeable
@@ -91,6 +98,59 @@ class CleanupFailure(Exception):
 def tex_check():
     if not which(COMPILER_PROG):
         raise CompilerCheckFailure(f"Could not find '{COMPILER_PROG}' executable")
+
+
+def get_templates() -> list[str]:
+    return ENV.list_templates(filter_func=lambda name: name.endswith(".tex.j2"))
+
+
+def get_tex_dependencies(template: str) -> list[str]:
+    """List the class and package files that a template loads, in any condition."""
+    source = (TEMPLATE_DIR / template).read_text(encoding="utf-8")
+    # NOTE: Excludes Jinja delimiters
+    tex = "".join(value for _, kind, value in ENV.lex(source) if kind == "data")
+    tex = re.sub(r"(?<!\\)%.*", "", tex)
+
+    files = []
+    for command, names in re.findall(
+        r"\\(documentclass|LoadClass|usepackage|RequirePackage)"
+        r"\s*(?:\[[^\]]*\])?\s*\{([^}]*)\}",
+        tex,
+    ):
+        extension = "cls" if command in ("documentclass", "LoadClass") else "sty"
+        files.extend(
+            f"{name.strip()}.{extension}" for name in names.split(",") if name.strip()
+        )
+    return list(dict.fromkeys(files))
+
+
+def find_missing_dependencies(files: list[str]) -> list[str]:
+    """Pick the files that the compiler would not be able to find."""
+    if not files:
+        return []
+    try:
+        r = run(
+            [LOOKUP_PROG, f"-progname={COMPILER_PROG}", *files],
+            # Files next to the user are not visible to the compiler either
+            cwd=TEMPLATE_DIR,
+            capture_output=True,
+            timeout=30,
+            encoding="utf-8",
+            errors="replace",
+        )
+    except FileNotFoundError as e:
+        raise CompilerCheckFailure(f"Could not find '{LOOKUP_PROG}' executable") from e
+    except TimeoutExpired as e:
+        raise CompilerCheckFailure(f"{LOOKUP_PROG} timed out after {e.timeout}s") from e
+    except OSError as e:
+        raise CompilerCheckFailure(f"Could not run '{LOOKUP_PROG}': {e}") from e
+
+    # NOTE: Missing files are left out of the output
+    found = {Path(line).name for line in r.stdout.splitlines()}
+    missing = [file for file in files if file not in found]
+    if r.returncode and not found and r.stderr.strip():
+        raise CompilerCheckFailure(f"{LOOKUP_PROG} failed: {r.stderr.strip()}")
+    return missing
 
 
 def _tex_context(lines: list[str]) -> list[str]:

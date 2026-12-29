@@ -78,6 +78,12 @@ build.add_argument(
     help=_("Only build this language; can be repeated (default: all in the identity)"),
 )
 
+# Check
+subparsers.add_parser(
+    "check",
+    help=_("Check that the TeX packages used by the templates are installed"),
+)
+
 # Clean
 clean = subparsers.add_parser(
     "clean",

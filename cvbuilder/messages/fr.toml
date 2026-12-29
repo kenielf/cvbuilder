@@ -9,6 +9,7 @@
 "Build identities from one or more paths" = "Génère les CV à partir d'un ou plusieurs fichiers"
 "One or more identity paths" = "Un ou plusieurs fichiers d'identité"
 "Only build this language; can be repeated (default: all in the identity)" = "Génère uniquement cette langue ; peut être répété (par défaut : toutes celles de l'identité)"
+"Check that the TeX packages used by the templates are installed" = "Vérifie que les paquets TeX utilisés par les modèles sont installés"
 "Remove generated artifacts" = "Supprime les fichiers générés"
 "Remove all artifacts, including caches and intermediates" = "Supprime tous les fichiers, y compris les caches et les fichiers intermédiaires"
 

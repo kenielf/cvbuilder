@@ -9,6 +9,7 @@
 "Build identities from one or more paths" = "Erstellt Lebensläufe aus einer oder mehreren Dateien"
 "One or more identity paths" = "Eine oder mehrere Identitätsdateien"
 "Only build this language; can be repeated (default: all in the identity)" = "Erstellt nur diese Sprache; kann wiederholt werden (Standard: alle der Identität)"
+"Check that the TeX packages used by the templates are installed" = "Prüft, ob die von den Vorlagen verwendeten TeX-Pakete installiert sind"
 "Remove generated artifacts" = "Entfernt die erzeugten Dateien"
 "Remove all artifacts, including caches and intermediates" = "Entfernt alle Dateien, einschließlich Caches und Zwischendateien"
 

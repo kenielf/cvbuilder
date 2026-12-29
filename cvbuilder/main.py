@@ -11,6 +11,9 @@ from cvbuilder.tex import (
     CompilerCheckFailure,
     build,
     cleanup,
+    find_missing_dependencies,
+    get_templates,
+    get_tex_dependencies,
     tex_check,
 )
 
@@ -69,6 +72,34 @@ def main():
 
             if failures:
                 fatal("One or more compilations failed", code=2)
+
+        case "check":
+            incomplete = False
+            try:
+                tex_check()
+                for template in get_templates():
+                    dependencies = get_tex_dependencies(template)
+                    if missing := find_missing_dependencies(dependencies):
+                        incomplete = True
+                        error(
+                            f"Template '{template}' is missing {len(missing)} of "
+                            f"{len(dependencies)} TeX dependencies:\n\t- "
+                            + "\n\t- ".join(missing)
+                        )
+                    else:
+                        info(
+                            f"Template '{template}' has all of its "
+                            f"{len(dependencies)} TeX dependencies"
+                        )
+            except CompilerCheckFailure as e:
+                fatal(str(e))
+
+            if incomplete:
+                fatal(
+                    "Install the missing files with the package manager of "
+                    "your system or TeX distribution",
+                    code=2,
+                )
 
         case "clean":
             info("Cleaning up all profiles...")

@@ -9,6 +9,7 @@
 "Build identities from one or more paths" = "1 つ以上のファイルから職務経歴書を生成します"
 "One or more identity paths" = "1 つ以上の identity ファイル"
 "Only build this language; can be repeated (default: all in the identity)" = "この言語のみを生成します。複数回指定できます（デフォルト: identity のすべての言語）"
+"Check that the TeX packages used by the templates are installed" = "テンプレートが使用する TeX パッケージがインストールされているか確認します"
 "Remove generated artifacts" = "生成されたファイルを削除します"
 "Remove all artifacts, including caches and intermediates" = "キャッシュや中間ファイルを含むすべてのファイルを削除します"
 

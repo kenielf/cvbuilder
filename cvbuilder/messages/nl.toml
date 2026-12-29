@@ -9,6 +9,7 @@
 "Build identities from one or more paths" = "Genereert cv's uit een of meer bestanden"
 "One or more identity paths" = "Een of meer identiteitsbestanden"
 "Only build this language; can be repeated (default: all in the identity)" = "Genereert alleen deze taal; kan worden herhaald (standaard: alle talen van de identiteit)"
+"Check that the TeX packages used by the templates are installed" = "Controleert of de TeX-pakketten die de sjablonen gebruiken zijn geïnstalleerd"
 "Remove generated artifacts" = "Verwijdert de gegenereerde bestanden"
 "Remove all artifacts, including caches and intermediates" = "Verwijdert alle bestanden, inclusief caches en tussenbestanden"
 
