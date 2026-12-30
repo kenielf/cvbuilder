@@ -222,13 +222,20 @@ def parse_tex_warnings(output: str) -> list[str]:
     lines = output.splitlines()
     for line, excerpt in zip(lines, [*lines[1:], ""]):
         if match := re.match(
-            r"Overfull \\[hv]box \(([\d.]+)pt too (wide|high)\)", line
+            r"(?:Over|Under)full \\([hv])box \((?:badness )?([\d.]+)", line
         ):
-            if float(match[1]) < OVERFULL_TOLERANCE:
-                continue
-            message = f"Content is {float(match[1]):.1f}pt too {match[2]}"
-            # Excerpts are interleaved with font names and '[]' for nested boxes
-            if text := re.sub(r"\\TU/\S+ |\[\]", "", excerpt).strip():
+            axis, amount = match.groups()
+            if line.startswith("Overfull"):
+                if float(amount) < OVERFULL_TOLERANCE:
+                    continue
+                direction = "wide" if axis == "h" else "high"
+                message = f"Content is {float(amount):.1f}pt too {direction}"
+            else:
+                spacing = "horizontal" if axis == "h" else "vertical"
+                message = f"Content leaves too much {spacing} space (badness {amount})"
+            # Only horizontal boxes have an excerpt, mixed with font names and '[]'
+            text = re.sub(r"\\TU/\S+ |\[\]", "", excerpt).strip()
+            if text and axis == "h":
                 message += f" near: {text[:60]}"
             elif location := re.search(r"at lines? (\d+)", line):
                 message += f" at tex line {location[1]}"
